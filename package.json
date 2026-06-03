@@ -1,0 +1,39 @@
+{
+  "name": "fems-fire-extinguisher-management",
+  "version": "1.0.0",
+  "description": "TZW LTD Fire Extinguisher Management System - RESTful Microservices",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm run install:services",
+    "install:services": "npm install --prefix packages/shared && npm install --prefix services/auth-service && npm install --prefix services/user-service && npm install --prefix services/extinguisher-service && npm install --prefix services/inspection-service && npm install --prefix services/reporting-service && npm install --prefix services/notification-service && npm install --prefix services/api-gateway",
+    "install:frontend": "npm install --prefix frontend",
+    "db:setup": "node scripts/db-setup.js",
+    "db:migrate:otp": "node scripts/migrate-registration-otp.js",
+    "db:migrate:login": "node scripts/migrate-has-logged-in.js",
+    "dev": "concurrently -n gateway,auth,user,ext,ins,rep,notif \"npm run dev:gateway\" \"npm run dev:auth\" \"npm run dev:user\" \"npm run dev:ext\" \"npm run dev:ins\" \"npm run dev:rep\" \"npm run dev:notif\"",
+    "check:backend": "node scripts/check-backend.js",
+    "dev:backend": "npm run dev",
+    "dev:gateway": "npm run dev --prefix services/api-gateway",
+    "dev:auth": "npm run dev --prefix services/auth-service",
+    "dev:user": "npm run dev --prefix services/user-service",
+    "dev:ext": "npm run dev --prefix services/extinguisher-service",
+    "dev:ins": "npm run dev --prefix services/inspection-service",
+    "dev:rep": "npm run dev --prefix services/reporting-service",
+    "dev:notif": "npm run dev --prefix services/notification-service",
+    "seed": "node database/seed.js",
+    "test": "node tests/api-tests.js",
+    "smoke": "node scripts/smoke-test.js",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "mysql2": "^3.9.7"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
